@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Canara Bank CSP – Rajiv Kumar</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#CC0000;--red2:#FF1A1A;--dark:#080808;--darker:#030303;
+  --white:#FFFFFF;--grey:#888;--card:#0F0F0F;--border:rgba(204,0,0,0.25);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',Arial,sans-serif;background:var(--darker);color:#fff;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px}
+
+#canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.28}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;height:64px;
+  background:rgba(3,3,3,0.95);
+  border-bottom:1px solid var(--border);
+}
+.logo-main{
+  font-family:'Oswald',Arial Black,sans-serif;
+  font-size:20px;font-weight:700;letter-spacing:3px;
+  color:#fff;text-transform:uppercase;
+}
+.logo-main span{color:var(--red)}
+.logo-sub{font-size:9px;letter-spacing:2px;color:#666;font-weight:600;text-transform:uppercase;margin-top:2px}
+.nav-bca{font-size:10px;font-weight:700;letter-spacing:1.5px;color:#666;text-transform:uppercase;margin-right:14px}
+.nav-right{display:flex;align-items:center;gap:0}
+
+/* CALL BUTTON — plain <a> with tel: */
+.call-nav{
+  display:flex;align-items:center;gap:8px;
+  background:var(--red);color:#fff !important;
+  font-family:'Inter',Arial,sans-serif;
+  font-weight:800;font-size:13px;letter-spacing:.5px;
+  padding:11px 20px;border-radius:3px;
+  text-decoration:none !important;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* HERO */
+.hero{
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:110px 20px 60px;
+  background:radial-gradient(ellipse 85% 50% at 50% 38%,rgba(204,0,0,0.10) 0%,transparent 68%);
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(204,0,0,0.10);border:1px solid var(--border);
+  border-radius:50px;padding:7px 20px;
+  font-size:10px;font-weight:700;letter-spacing:2px;
+  color:var(--red);text-transform:uppercase;margin-bottom:26px;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--red);animation:blink 1.6s infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(1.5)}}
+
+.hero h1{
+  font-family:'Oswald',Arial Black,sans-serif;
+  font-size:clamp(54px,9vw,110px);
+  font-weight:700;line-height:1;letter-spacing:2px;
+  text-transform:uppercase;
+}
+.hero h1 .r{color:var(--red)}
+.hero-name{
+  font-family:'Oswald',Arial Black,sans-serif;
+  font-size:clamp(14px,2vw,20px);font-weight:500;
+  letter-spacing:4px;color:#aaa;text-transform:uppercase;margin-top:14px;
+}
+.hero-name strong{color:#fff;font-weight:700}
+.hero-loc{
+  display:inline-flex;align-items:center;gap:7px;
+  margin-top:12px;font-size:13px;color:#999;
+}
+.hero-loc svg{width:14px;height:14px;fill:var(--red);flex-shrink:0}
+.hero-sub{
+  font-size:clamp(13px,1.6vw,17px);color:#bbb;
+  max-width:580px;margin:20px auto 0;line-height:1.75;
+}
+.hero-cta{
+  margin-top:36px;
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+}
+
+/* BUTTONS */
+.btn-red{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--red);color:#fff !important;
+  font-family:'Inter',Arial,sans-serif;
+  font-weight:800;font-size:15px;letter-spacing:.5px;
+  padding:15px 34px;border-radius:3px;
+  text-decoration:none !important;
+  box-shadow:0 0 32px rgba(204,0,0,0.4);
+  -webkit-tap-highlight-color:transparent;
+}
+.btn-out{
+  display:inline-flex;align-items:center;gap:10px;
+  background:transparent;color:#fff !important;
+  border:2px solid rgba(255,255,255,0.18);
+  font-family:'Inter',Arial,sans-serif;
+  font-weight:700;font-size:15px;
+  padding:15px 34px;border-radius:3px;
+  text-decoration:none !important;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* STATS */
+.stats-row{
+  position:relative;z-index:1;
+  display:flex;justify-content:center;flex-wrap:wrap;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  background:rgba(8,8,8,0.97);
+}
+.stat{flex:1 1 130px;max-width:190px;padding:26px 16px;text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-n{font-family:'Oswald',Arial Black,sans-serif;font-size:36px;font-weight:700;color:var(--red)}
+.stat-l{font-size:9px;color:#666;letter-spacing:2px;text-transform:uppercase;margin-top:3px;font-weight:600}
+
+/* SECTIONS */
+section{position:relative;z-index:1;padding:80px 28px}
+.stag{font-size:10px;font-weight:700;letter-spacing:3px;color:var(--red);text-transform:uppercase;margin-bottom:10px}
+.stitle{
+  font-family:'Oswald',Arial Black,sans-serif;
+  font-size:clamp(32px,4.5vw,56px);
+  font-weight:700;letter-spacing:2px;line-height:1;
+  text-transform:uppercase;margin-bottom:12px;
+}
+.ssub{color:#777;font-size:14px;max-width:500px;line-height:1.75}
+.redbar{width:50px;height:4px;background:var(--red);border-radius:2px;margin:14px 0 20px}
+.redbar.c{margin:14px auto 20px}
+
+/* SERVICES */
+#services{background:var(--dark)}
+.s-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;max-width:1180px;margin:40px auto 0;
+}
+.s-card{
+  background:var(--card);border:1px solid var(--border);border-radius:6px;
+  padding:28px 24px;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.s-card:hover{transform:translateY(-5px);border-color:var(--red);box-shadow:0 8px 32px rgba(204,0,0,0.15)}
+.s-icon{font-size:28px;margin-bottom:14px}
+.s-card h3{font-weight:800;font-size:15px;margin-bottom:8px;color:#fff;font-family:'Inter',Arial,sans-serif}
+.s-card p{font-size:12px;color:#777;line-height:1.65}
+.s-tag{display:inline-block;margin-top:12px;background:rgba(204,0,0,0.12);color:var(--red);font-size:9px;font-weight:700;letter-spacing:1.5px;padding:3px 10px;border-radius:50px;text-transform:uppercase}
+
+/* CANARA */
+#canara{
+  background:linear-gradient(135deg,#080808 0%,#110000 50%,#080808 100%);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.canara-wrap{max-width:1080px;margin:0 auto;display:flex;gap:50px;align-items:flex-start;flex-wrap:wrap}
+.canara-left,.canara-right{flex:1 1 300px}
+.canara-right ul{list-style:none}
+.canara-right ul li{
+  display:flex;align-items:flex-start;gap:11px;
+  padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.05);
+  font-size:13px;color:#ccc;line-height:1.5;
+}
+.canara-right ul li::before{content:'✓';color:var(--red);font-weight:900;font-size:13px;flex-shrink:0}
+
+/* ACCOUNT OPENING */
+#account{background:var(--darker)}
+.acc-wrap{max-width:1080px;margin:0 auto;display:flex;gap:50px;align-items:flex-start;flex-wrap:wrap}
+.acc-left,.acc-right{flex:1 1 280px}
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin-top:12px}
+.doc-card{
+  background:var(--card);border:1px solid var(--border);border-radius:6px;
+  padding:18px 16px;
+}
+.doc-card .d-icon{font-size:26px;margin-bottom:10px}
+.doc-card h4{font-weight:800;font-size:13px;color:#fff;margin-bottom:6px}
+.doc-card p{font-size:11px;color:#666;line-height:1.6}
+.badge{display:inline-block;margin-top:8px;font-size:9px;font-weight:700;letter-spacing:1px;padding:3px 9px;border-radius:50px;text-transform:uppercase}
+.badge.m{background:rgba(204,0,0,0.14);color:var(--red)}
+.badge.o{background:rgba(255,255,255,0.06);color:#999}
+
+/* SCHEMES */
+#schemes{background:var(--dark)}
+.sch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;max-width:1140px;margin:40px auto 0}
+.sch-card{
+  background:var(--card);border:1px solid var(--border);border-radius:6px;
+  padding:26px 22px;
+  transition:border-color .2s;
+}
+.sch-card:hover{border-color:var(--red)}
+.sch-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sch-emoji{font-size:28px}
+.sch-abbr{font-family:'Oswald',Arial Black,sans-serif;font-size:26px;font-weight:700;color:var(--red);letter-spacing:2px;line-height:1}
+.sch-fullname{font-size:9px;font-weight:700;letter-spacing:.5px;color:#555;margin-top:3px;text-transform:uppercase}
+.sch-card h4{font-weight:800;font-size:14px;color:#fff;margin-bottom:7px}
+.sch-card p{font-size:12px;color:#777;line-height:1.65}
+.sch-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.stag2{font-size:9px;font-weight:700;padding:3px 9px;border-radius:50px;letter-spacing:.8px;text-transform:uppercase}
+.stag2.g{background:rgba(0,180,0,0.12);color:#00bb44}
+.stag2.b{background:rgba(0,100,255,0.12);color:#4488ff}
+.stag2.r{background:rgba(204,0,0,0.12);color:var(--red)}
+
+/* AePS */
+#aeps{background:var(--darker)}
+.aeps-wrap{max-width:1080px;margin:0 auto;display:flex;gap:50px;align-items:center;flex-wrap:wrap}
+.aeps-left,.aeps-steps{flex:1 1 300px}
+.step{display:flex;gap:16px;align-items:flex-start;margin-bottom:22px}
+.step-num{
+  width:36px;height:36px;border-radius:50%;background:var(--red);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Oswald',Arial Black,sans-serif;font-size:17px;font-weight:700;color:#fff;flex-shrink:0;
+}
+.step-body h4{font-weight:800;font-size:13px;color:#fff;margin-bottom:4px}
+.step-body p{font-size:12px;color:#666;line-height:1.6}
+
+/* CONTACT */
+#contact{background:var(--dark);text-align:center}
+.c-inner{max-width:680px;margin:0 auto}
+.c-number{
+  font-family:'Oswald',Arial Black,sans-serif;
+  font-size:clamp(46px,9vw,90px);
+  font-weight:700;letter-spacing:5px;color:#fff;
+  margin:26px 0 8px;
+  animation:glow 3s ease-in-out infinite;
+}
+@keyframes glow{
+  0%,100%{text-shadow:0 0 15px rgba(204,0,0,0.2)}
+  50%{text-shadow:0 0 50px rgba(204,0,0,0.7),0 0 100px rgba(204,0,0,0.2)}
+}
+.c-number span{color:var(--red)}
+.c-meta{color:#444;font-size:11px;letter-spacing:1.5px;margin-bottom:28px;font-weight:600}
+.c-loc{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#888;margin-bottom:28px}
+.c-loc svg{width:15px;height:15px;fill:var(--red)}
+
+/* BIG CALL BUTTON */
+.call-big{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  background:var(--red);color:#fff !important;
+  font-family:'Inter',Arial,sans-serif;
+  font-size:18px;font-weight:800;letter-spacing:.5px;
+  padding:20px 48px;border-radius:3px;
+  text-decoration:none !important;
+  box-shadow:0 0 50px rgba(204,0,0,0.4);
+  -webkit-tap-highlight-color:transparent;
+  margin-bottom:12px;
+}
+.call-big svg{width:22px;height:22px;fill:#fff;flex-shrink:0}
+.wa-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:#25D366;color:#fff !important;
+  font-family:'Inter',Arial,sans-serif;
+  font-size:15px;font-weight:700;
+  padding:14px 32px;border-radius:3px;
+  text-decoration:none !important;
+  -webkit-tap-highlight-color:transparent;
+}
+
+footer{
+  position:relative;z-index:1;
+  background:#010101;border-top:1px solid var(--border);
+  padding:26px 28px;text-align:center;
+  font-size:11px;color:#333;font-weight:600;
+}
+footer span{color:var(--red)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+@media(max-width:600px){
+  nav{padding:0 16px}
+  .nav-bca{display:none}
+  section{padding:64px 16px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div>
+    <div class="logo-main">CANARA <span>BANK CSP</span></div>
+    <div class="logo-sub">Customer Service Point</div>
+  </div>
+  <div class="nav-right">
+    <div class="nav-bca">BCA: Rajiv Kumar</div>
+    <a class="call-nav" href="tel:8825307151">
+      📞 8825307151
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge"><div class="dot"></div>Authorized Canara Bank CSP</div>
+  <h1>CANARA BANK<br><span class="r">CSP</span></h1>
+  <div class="hero-name">BCA: <strong>Rajiv Kumar</strong></div>
+  <div class="hero-loc">
+    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+    Dabhra Ararai, Kursakatta – Sikti Road | Canara Bank CSP
+  </div>
+  <p class="hero-sub">Your trusted neighborhood Canara Bank Customer Service Point — cash withdrawal from all banks, government schemes, account opening &amp; complete financial services.</p>
+  <div class="hero-cta">
+    <a class="btn-red" href="tel:8825307151">📞 Call Now: 8825307151</a>
+    <a class="btn-out" href="#services">View All Services ↓</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-row" style="position:relative;z-index:1">
+  <div class="stat"><div class="stat-n">ALL</div><div class="stat-l">Banks Supported</div></div>
+  <div class="stat"><div class="stat-n">ATM</div><div class="stat-l">24/7 Available</div></div>
+  <div class="stat"><div class="stat-n">AePS</div><div class="stat-l">Aadhaar Payment</div></div>
+  <div class="stat"><div class="stat-n">6+</div><div class="stat-l">Govt. Schemes</div></div>
+  <div class="stat"><div class="stat-n">FAST</div><div class="stat-l">Instant Service</div></div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div style="text-align:center" class="reveal">
+    <div class="stag">What We Offer</div>
+    <h2 class="stitle">All Banking Services</h2>
+    <div class="redbar c"></div>
+    <p class="ssub" style="margin:0 auto">Complete financial services at Canara Bank CSP, Dabhra Ararai — from cash withdrawal to government scheme enrollment.</p>
+  </div>
+  <div class="s-grid">
+    <div class="s-card reveal">
+      <div class="s-icon">💸</div>
+      <h3>Cash Withdrawal — All Banks</h3>
+      <p>Withdraw money from any bank account — Canara Bank, SBI, PNB, BOI, BOB, HDFC, Axis & all major banks. Fast & secure.</p>
+      <span class="s-tag">All Banks</span>
+    </div>
+    <div class="s-card reveal">
+      <div class="s-icon">🏦</div>
+      <h3>Canara Bank — Specialist</h3>
+      <p>Authorized Canara Bank CSP. Full range of official Canara Bank services — account opening, deposits, withdrawals, passbook & more.</p>
+      <span class="s-tag">Canara Bank</span>
+    </div>
+    <div class="s-card reveal">
+      <div class="s-icon">🏧</div>
+      <h3>ATM Services</h3>
+      <p>ATM available on-site. Withdraw cash anytime — 24 hours a day, 7 days a week. No need to travel to a main branch.</p>
+      <span class="s-tag">24/7 Available</span>
+    </div>
+    <div class="s-card reveal">
+      <div class="s-icon">🖐️</div>
+      <h3>AePS — Aadhaar Payment System</h3>
+      <p>Withdraw cash, check balance & get mini statements using only your Aadhaar number and fingerprint. No debit card or PIN needed.</p>
+      <span class="s-tag">AePS</span>
+    </div>
+    <div class="s-card reveal">
+      <div class="s-icon">💳</div>
+      <h3>Debit Card / ATM Card</h3>
+      <p>Apply for a new RuPay or Visa debit card. Card issuance assistance available for all Canara Bank customers at our CSP.</p>
+      <span class="s-tag">ATM Card</span>
+    </div>
+    <div class="s-card reveal">
+      <div class="s-icon">📲</div>
+      <h3>Money Transfer (IMPS / NEFT)</h3>
+      <p>Instant money transfer to any bank account across India. Secure, real-time IMPS transfers available anytime.</p>
+      <span class="s-tag">Transfer</span>
+    </div>
+    <div class="s-card reveal">
+      <div class="s-icon">📋</div>
+      <h3>Balance Enquiry & Mini Statement</h3>
+      <p>Check your bank balance instantly via AePS or card. Mini statement printing also available for last 5 transactions.</p>
+      <span class="s-tag">Enquiry</span>
+    </div>
+    <div class="s-card reveal">
+      <div class="s-icon">📦</div>
+      <h3>Cash Deposit</h3>
+      <p>Deposit cash into any Canara Bank account directly at our CSP. Fast credit with same-day processing.</p>
+      <span class="s-tag">Deposit</span>
+    </div>
+  </div>
+</section>
+
+<!-- CANARA BANK -->
+<section id="canara">
+  <div class="canara-wrap">
+    <div class="canara-left reveal">
+      <div class="stag">Authorized Partner</div>
+      <h2 class="stitle">Canara Bank<br>Full Services</h2>
+      <div class="redbar"></div>
+      <p class="ssub">We are a fully authorized Canara Bank Customer Service Point (CSP) at Dabhra Ararai. All official Canara Bank banking services available right here in your neighborhood.</p>
+      <br/>
+      <a class="btn-red" href="tel:8825307151" style="margin-top:8px;display:inline-flex">Open Canara Bank Account</a>
+    </div>
+    <div class="canara-right reveal">
+      <ul>
+        <li>Canara Bank Savings Account Opening (Zero Balance under PMJDY)</li>
+        <li>Cash Deposits &amp; Withdrawals – Canara Bank</li>
+        <li>RuPay Debit Card / ATM Card Issuance</li>
+        <li>Passbook Printing &amp; Account Statement</li>
+        <li>KYC Update — Aadhaar &amp; Mobile Number Linking</li>
+        <li>Fixed Deposit (FD) &amp; Recurring Deposit (RD)</li>
+        <li>Internet Banking &amp; Mobile Banking Registration Help</li>
+        <li>Loan Application Assistance (Home, Personal, Kisan)</li>
+        <li>Government Scheme Enrollment via Canara Bank</li>
+        <li>PMJDY, PMJJBY, PMSBY, APY, SSY — All Available Here</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ACCOUNT OPENING -->
+<section id="account">
+  <div class="acc-wrap">
+    <div class="acc-left reveal">
+      <div class="stag">Open Account</div>
+      <h2 class="stitle">Account<br>Opening</h2>
+      <div class="redbar"></div>
+      <p class="ssub">Open a new Canara Bank savings account at our CSP in just a few minutes. Bring the required documents and we guide you through everything.</p>
+      <br/>
+      <p style="font-size:12px;color:#555;line-height:1.85;margin-top:6px">✅ Zero Balance Account available under PMJDY<br/>✅ RuPay Debit Card issued on enrollment<br/>✅ Account opened same day<br/>✅ Full KYC assistance provided free</p>
+    </div>
+    <div class="acc-right reveal">
+      <p style="font-size:10px;letter-spacing:2px;font-weight:700;color:var(--red);text-transform:uppercase;margin-bottom:16px">Documents Required for Account Opening</p>
+      <div class="doc-grid">
+        <div class="doc-card">
+          <div class="d-icon">🪪</div>
+          <h4>Aadhaar Card</h4>
+          <p>Original UIDAI Aadhaar card. Used for address proof, identity proof &amp; biometric eKYC verification.</p>
+          <span class="badge m">Mandatory</span>
+        </div>
+        <div class="doc-card">
+          <div class="d-icon">📄</div>
+          <h4>PAN Card</h4>
+          <p>Permanent Account Number card by Income Tax Dept. Required for tax compliance &amp; full KYC norms.</p>
+          <span class="badge m">Mandatory</span>
+        </div>
+        <div class="doc-card">
+          <div class="d-icon">📱</div>
+          <h4>Mobile Number</h4>
+          <p>Active mobile number linked to Aadhaar. Needed for OTP, mobile banking registration &amp; alerts.</p>
+          <span class="badge m">Mandatory</span>
+        </div>
+        <div class="doc-card">
+          <div class="d-icon">📸</div>
+          <h4>Passport Photo</h4>
+          <p>2 recent passport-size photographs with white background for the account opening form.</p>
+          <span class="badge m">Mandatory</span>
+        </div>
+        <div class="doc-card">
+          <div class="d-icon">📧</div>
+          <h4>Gmail / Email ID</h4>
+          <p>Active email address for account statements, internet banking login &amp; bank notifications.</p>
+          <span class="badge o">Recommended</span>
+        </div>
+        <div class="doc-card">
+          <div class="d-icon">✍️</div>
+          <h4>Signature</h4>
+          <p>Signature on the KYC account opening form. Must match your official government ID records.</p>
+          <span class="badge m">Mandatory</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEMES -->
+<section id="schemes">
+  <div style="text-align:center" class="reveal">
+    <div class="stag">Government of India Schemes</div>
+    <h2 class="stitle">Financial Protection<br>Schemes</h2>
+    <div class="redbar c"></div>
+    <p class="ssub" style="margin:0 auto">Enroll in all major Government of India financial inclusion and social security schemes right here. No need to visit a main bank branch.</p>
+  </div>
+  <div class="sch-grid">
+
+    <div class="sch-card reveal">
+      <div class="sch-top">
+        <div class="sch-emoji">🏦</div>
+        <div>
+          <div class="sch-abbr">PMJDY</div>
+          <div class="sch-fullname">Pradhan Mantri Jan-Dhan Yojana</div>
+        </div>
+      </div>
+      <h4>Financial Inclusion for Every Household</h4>
+      <p>Launched in 2014 to ensure every household has access to a basic savings account. Comes with zero minimum balance, a free RuPay debit card with ₹2 lakh accident insurance cover, overdraft facility up to ₹10,000, and direct transfer of all government subsidies (DBT). Over 56 crore accounts opened nationwide.</p>
+      <div class="sch-tags">
+        <span class="stag2 g">Zero Balance Account</span>
+        <span class="stag2 b">Free RuPay Card</span>
+        <span class="stag2 r">DBT Benefits</span>
+      </div>
+    </div>
+
+    <div class="sch-card reveal">
+      <div class="sch-top">
+        <div class="sch-emoji">☂️</div>
+        <div>
+          <div class="sch-abbr">PMJJBY</div>
+          <div class="sch-fullname">Pradhan Mantri Jeevan Jyoti Bima Yojana</div>
+        </div>
+      </div>
+      <h4>Life Insurance for All Citizens</h4>
+      <p>Government-backed life insurance launched on 9th May 2015. Provides ₹2 lakh life cover in case of death due to any reason. Annual premium is only ₹436/year, auto-debited from your savings account. Eligible age: 18 to 50 years. Policy renews every year from 1st June to 31st May. Over 23 crore people enrolled.</p>
+      <div class="sch-tags">
+        <span class="stag2 g">₹2 Lakh Life Cover</span>
+        <span class="stag2 b">₹436 / Year</span>
+        <span class="stag2 r">Age 18–50 Years</span>
+      </div>
+    </div>
+
+    <div class="sch-card reveal">
+      <div class="sch-top">
+        <div class="sch-emoji">🛡️</div>
+        <div>
+          <div class="sch-abbr">PMSBY</div>
+          <div class="sch-fullname">Pradhan Mantri Suraksha Bima Yojana</div>
+        </div>
+      </div>
+      <h4>Accidental Death &amp; Disability Cover</h4>
+      <p>Personal accident insurance launched on 9th May 2015. Covers accidental death &amp; total permanent disability: ₹2 lakh. Partial permanent disability: ₹1 lakh. Annual premium just ₹20/year — less than ₹2 per month. Auto-debited from savings account. Eligible for account holders aged 18 to 70 years. Over 51 crore enrolled.</p>
+      <div class="sch-tags">
+        <span class="stag2 g">₹2 Lakh Accident Cover</span>
+        <span class="stag2 b">Only ₹20 / Year</span>
+        <span class="stag2 r">Age 18–70 Years</span>
+      </div>
+    </div>
+
+    <div class="sch-card reveal">
+      <div class="sch-top">
+        <div class="sch-emoji">👴</div>
+        <div>
+          <div class="sch-abbr">APY</div>
+          <div class="sch-fullname">Atal Pension Yojana</div>
+        </div>
+      </div>
+      <h4>Guaranteed Monthly Pension After Retirement</h4>
+      <p>Government pension scheme launched on 9th May 2015 to create a social security system for all Indians — especially unorganized sector workers. Subscribers receive guaranteed monthly pension of ₹1,000 to ₹5,000 after age 60. Eligible for savings account holders aged 18 to 40 years who are not income tax payers. Administered by PFRDA.</p>
+      <div class="sch-tags">
+        <span class="stag2 g">₹1,000–₹5,000/Month</span>
+        <span class="stag2 b">Pension After 60</span>
+        <span class="stag2 r">Age 18–40 Years</span>
+      </div>
+    </div>
+
+    <div class="sch-card reveal">
+      <div class="sch-top">
+        <div class="sch-emoji">🌸</div>
+        <div>
+          <div class="sch-abbr">SSY</div>
+          <div class="sch-fullname">Sukanya Samriddhi Yojana</div>
+        </div>
+      </div>
+      <h4>Savings Scheme for Your Daughter's Future</h4>
+      <p>Government savings scheme under "Beti Bachao, Beti Padhao" initiative. Parents or guardians can open account for a girl child below 10 years. Current interest rate: 8.2% per annum (compounded) — one of the highest among all government schemes. Min deposit: ₹250/year, Max: ₹1.5 lakh/year. Deposits for 15 years; matures at age 21. Full tax exemption under Section 80C.</p>
+      <div class="sch-tags">
+        <span class="stag2 g">8.2% Interest p.a.</span>
+        <span class="stag2 b">Girl Child Below 10</span>
+        <span class="stag2 r">Tax Free Returns</span>
+      </div>
+    </div>
+
+    <div class="sch-card reveal">
+      <div class="sch-top">
+        <div class="sch-emoji">🏧</div>
+        <div>
+          <div class="sch-abbr">AePS</div>
+          <div class="sch-fullname">Aadhaar Enabled Payment System</div>
+        </div>
+      </div>
+      <h4>Cardless Banking via Aadhaar Biometric</h4>
+      <p>NPCI-approved payment system that allows customers of any bank to withdraw cash, check balance &amp; get mini statements using only their Aadhaar number + fingerprint. No debit card, no PIN, no smartphone needed. Ideal for all bank customers especially in rural areas. Supports all banks connected to NPCI.</p>
+      <div class="sch-tags">
+        <span class="stag2 g">All Banks</span>
+        <span class="stag2 b">No Card Needed</span>
+        <span class="stag2 r">Aadhaar Based</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AePS HOW IT WORKS -->
+<section id="aeps">
+  <div class="aeps-wrap">
+    <div class="aeps-left reveal">
+      <div class="stag">AePS Service</div>
+      <h2 class="stitle">Aadhaar<br>Payment<br>System</h2>
+      <div class="redbar"></div>
+      <p class="ssub">AePS uses your Aadhaar biometric fingerprint to complete banking transactions instantly — completely cardless and PIN-free. Works for all bank accounts.</p>
+      <br/>
+      <a class="btn-red" href="tel:8825307151" style="display:inline-flex;margin-top:6px">Use AePS Now</a>
+    </div>
+    <div class="aeps-steps reveal">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Visit Our CSP</h4>
+          <p>Come to Canara Bank CSP, Dabhra Ararai. No appointment needed. Open Monday to Saturday, 9 AM – 6 PM.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Provide Your Aadhaar Number</h4>
+          <p>Share your 12-digit Aadhaar number and name of the bank where your account is held.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Fingerprint Biometric Scan</h4>
+          <p>Place your finger on the scanner. Authentication is done instantly through UIDAI — takes just seconds.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Transaction Complete</h4>
+          <p>Cash is dispensed or balance shown immediately. A printed receipt is provided for your records.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="c-inner reveal">
+    <div class="stag" style="display:inline-block">Contact Us</div>
+    <h2 class="stitle" style="margin-top:10px">Call Directly<br>Anytime</h2>
+    <div class="redbar c"></div>
+    <p class="ssub" style="margin:0 auto 18px">Visit Canara Bank CSP at Dabhra Ararai or call BCA Rajiv Kumar directly for any banking service, scheme enrollment or assistance.</p>
+    <div class="c-loc">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      Dabhra Ararai, Kursakatta – Sikti Road | Canara Bank CSP
+    </div>
+    <div class="c-number"><span>8825</span>307151</div>
+    <div class="c-meta">BCA: RAJIV KUMAR &nbsp;•&nbsp; CANARA BANK CSP &nbsp;•&nbsp; MON–SAT: 9 AM – 6 PM</div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+      <a class="call-big" href="tel:8825307151">
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        Call: 8825307151
+      </a>
+      <a class="wa-btn" href="https://wa.me/918825307151" target="_blank">💬 WhatsApp: 8825307151</a>
+    </div>
+    <br/>
+    <p style="color:#222;font-size:10px;letter-spacing:1px;margin-top:12px">CANARA BANK CSP &nbsp;•&nbsp; BCA: RAJIV KUMAR &nbsp;•&nbsp; DABHRA ARARAI, KURSAKATTA–SIKTI ROAD</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 <span>Canara Bank CSP</span> — BCA: <span>Rajiv Kumar</span> | Dabhra Ararai, Kursakatta – Sikti Road | <span>8825307151</span>
+</footer>
+
+<script>
+/* PARTICLES */
+(function(){
+  const cv=document.getElementById('canvas'),ctx=cv.getContext('2d');
+  let W,H,pts=[];
+  function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight}
+  resize();window.addEventListener('resize',resize);
+  for(let i=0;i<60;i++)pts.push({
+    x:Math.random()*1920,y:Math.random()*1080,
+    r:Math.random()*1.3+.4,
+    dx:(Math.random()-.5)*.3,dy:(Math.random()-.5)*.3,
+    o:Math.random()*.45+.15
+  });
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      p.x+=p.dx;p.y+=p.dy;
+      if(p.x<0||p.x>W)p.dx*=-1;
+      if(p.y<0||p.y>H)p.dy*=-1;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(204,0,0,'+p.o+')';ctx.fill();
+    });
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<125){
+          ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);
+          ctx.strokeStyle='rgba(204,0,0,'+(0.09*(1-d/125))+')';ctx.lineWidth=.5;ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* SCROLL REVEAL */
+const revs=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}
+  });
+},{threshold:.08});
+revs.forEach(function(r){obs.observe(r);});
+</script>
+</body>
+</html>
