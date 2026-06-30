@@ -18,6 +18,63 @@ body{font-family:'Inter',Arial,sans-serif;background:var(--darker);color:#fff;ov
 
 #canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.28}
 
+/* === 3D ICON BADGES === */
+.icon3d{
+  width:60px;height:60px;border-radius:18px;flex-shrink:0;
+  position:relative;display:flex;align-items:center;justify-content:center;
+  font-size:26px;margin-bottom:16px;
+  background:linear-gradient(145deg,#1c1c1c,#0a0a0a);
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,0.12),
+    inset 0 -6px 10px rgba(0,0,0,0.6),
+    0 14px 24px -8px rgba(204,0,0,0.35),
+    0 2px 4px rgba(0,0,0,0.5);
+  transform-style:preserve-3d;
+  transition:transform .35s cubic-bezier(.2,.9,.3,1.3),box-shadow .35s;
+}
+.icon3d::before{
+  content:'';position:absolute;inset:0;border-radius:18px;
+  background:radial-gradient(circle at 30% 22%,rgba(255,40,40,0.35),transparent 60%);
+  pointer-events:none;
+}
+.icon3d::after{
+  content:'';position:absolute;left:8%;top:6%;width:38%;height:22%;border-radius:50%;
+  background:rgba(255,255,255,0.18);filter:blur(3px);pointer-events:none;
+}
+.s-card:hover .icon3d,.sch-card:hover .icon3d,.doc-card:hover .icon3d{
+  transform:translateZ(14px) rotateX(8deg) rotateY(-8deg);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,0.18),
+    inset 0 -6px 10px rgba(0,0,0,0.6),
+    0 22px 34px -10px rgba(204,0,0,0.55),
+    0 4px 8px rgba(0,0,0,0.6);
+}
+.icon3d.small{width:48px;height:48px;border-radius:14px;font-size:21px;margin-bottom:0}
+.icon3d.round{border-radius:50%}
+
+/* === FLOATING 3D ORBS (hero) === */
+.orb-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;perspective:900px;z-index:0}
+.orb{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,rgba(255,60,60,0.85),rgba(120,0,0,0.55) 45%,rgba(20,0,0,0.05) 75%);
+  filter:blur(.3px);
+  box-shadow:0 0 60px rgba(204,0,0,0.25),inset -10px -14px 30px rgba(0,0,0,0.55),inset 8px 8px 20px rgba(255,140,140,0.25);
+  animation:orbFloat 11s ease-in-out infinite;
+  transform-style:preserve-3d;
+}
+.orb1{width:130px;height:130px;top:14%;left:8%;animation-duration:13s}
+.orb2{width:80px;height:80px;top:62%;left:14%;animation-duration:9s;animation-delay:-3s}
+.orb3{width:60px;height:60px;top:22%;right:10%;animation-duration:10s;animation-delay:-1.5s}
+.orb4{width:100px;height:100px;top:68%;right:8%;animation-duration:14s;animation-delay:-5s}
+.orb5{width:42px;height:42px;top:42%;right:24%;animation-duration:8s;animation-delay:-2s;opacity:.7}
+@keyframes orbFloat{
+  0%,100%{transform:translate3d(0,0,0) rotateX(0) rotateY(0)}
+  25%{transform:translate3d(14px,-22px,30px) rotateX(15deg) rotateY(20deg)}
+  50%{transform:translate3d(-10px,14px,-20px) rotateX(-10deg) rotateY(-15deg)}
+  75%{transform:translate3d(20px,8px,10px) rotateX(8deg) rotateY(10deg)}
+}
+
 /* NAV */
 nav{
   position:fixed;top:0;left:0;right:0;z-index:200;
@@ -144,14 +201,14 @@ section{position:relative;z-index:1;padding:80px 28px}
 #services{background:var(--dark)}
 .s-grid{
   display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:18px;max-width:1180px;margin:40px auto 0;
+  gap:18px;max-width:1180px;margin:40px auto 0;perspective:1400px;
 }
 .s-card{
-  background:var(--card);border:1px solid var(--border);border-radius:6px;
-  padding:28px 24px;
-  transition:transform .2s,border-color .2s,box-shadow .2s;
+  background:var(--card);border:1px solid var(--border);border-radius:8px;
+  padding:28px 24px;transform-style:preserve-3d;will-change:transform;
+  transition:transform .25s cubic-bezier(.2,.8,.3,1),border-color .25s,box-shadow .25s;
 }
-.s-card:hover{transform:translateY(-5px);border-color:var(--red);box-shadow:0 8px 32px rgba(204,0,0,0.15)}
+.s-card:hover{border-color:var(--red);box-shadow:0 18px 40px -10px rgba(204,0,0,0.25)}
 .s-icon{font-size:28px;margin-bottom:14px}
 .s-card h3{font-weight:800;font-size:15px;margin-bottom:8px;color:#fff;font-family:'Inter',Arial,sans-serif}
 .s-card p{font-size:12px;color:#777;line-height:1.65}
@@ -176,11 +233,13 @@ section{position:relative;z-index:1;padding:80px 28px}
 #account{background:var(--darker)}
 .acc-wrap{max-width:1080px;margin:0 auto;display:flex;gap:50px;align-items:flex-start;flex-wrap:wrap}
 .acc-left,.acc-right{flex:1 1 280px}
-.doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin-top:12px}
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin-top:12px;perspective:1200px}
 .doc-card{
-  background:var(--card);border:1px solid var(--border);border-radius:6px;
-  padding:18px 16px;
+  background:var(--card);border:1px solid var(--border);border-radius:8px;
+  padding:18px 16px;transform-style:preserve-3d;will-change:transform;
+  transition:transform .25s cubic-bezier(.2,.8,.3,1),border-color .25s,box-shadow .25s;
 }
+.doc-card:hover{border-color:var(--red);box-shadow:0 14px 30px -10px rgba(204,0,0,0.22)}
 .doc-card .d-icon{font-size:26px;margin-bottom:10px}
 .doc-card h4{font-weight:800;font-size:13px;color:#fff;margin-bottom:6px}
 .doc-card p{font-size:11px;color:#666;line-height:1.6}
@@ -190,13 +249,13 @@ section{position:relative;z-index:1;padding:80px 28px}
 
 /* SCHEMES */
 #schemes{background:var(--dark)}
-.sch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;max-width:1140px;margin:40px auto 0}
+.sch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;max-width:1140px;margin:40px auto 0;perspective:1400px}
 .sch-card{
-  background:var(--card);border:1px solid var(--border);border-radius:6px;
-  padding:26px 22px;
-  transition:border-color .2s;
+  background:var(--card);border:1px solid var(--border);border-radius:8px;
+  padding:26px 22px;transform-style:preserve-3d;will-change:transform;
+  transition:transform .25s cubic-bezier(.2,.8,.3,1),border-color .25s,box-shadow .25s;
 }
-.sch-card:hover{border-color:var(--red)}
+.sch-card:hover{border-color:var(--red);box-shadow:0 18px 40px -10px rgba(204,0,0,0.25)}
 .sch-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .sch-emoji{font-size:28px}
 .sch-abbr{font-family:'Oswald',Arial Black,sans-serif;font-size:26px;font-weight:700;color:var(--red);letter-spacing:2px;line-height:1}
@@ -273,8 +332,12 @@ footer{
 footer span{color:var(--red)}
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
-.reveal{opacity:0;transform:translateY(34px);transition:opacity .65s ease,transform .65s ease}
-.reveal.in{opacity:1;transform:translateY(0)}
+.reveal{
+  opacity:0;transform:perspective(1000px) translateY(40px) rotateX(8deg) scale(.97);
+  transition:opacity .8s cubic-bezier(.16,.8,.2,1),transform .8s cubic-bezier(.16,.8,.2,1);
+  transform-origin:center bottom;
+}
+.reveal.in{opacity:1;transform:perspective(1000px) translateY(0) rotateX(0deg) scale(1)}
 
 @media(max-width:600px){
   nav{padding:0 16px}
@@ -308,7 +371,7 @@ footer span{color:var(--red)}
   <div class="hero-name">BCA: <strong>Rajiv Kumar</strong></div>
   <div class="hero-loc">
     <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-    Dabhra Ararai, Kursakatta – Sikti Road | Canara Bank CSP
+    Dabhra Araria, Kursakatta – Sikti Road | Canara Bank CSP
   </div>
   <p class="hero-sub">Your trusted neighborhood Canara Bank Customer Service Point — cash withdrawal from all banks, government schemes, account opening &amp; complete financial services.</p>
   <div class="hero-cta">
@@ -332,7 +395,7 @@ footer span{color:var(--red)}
     <div class="stag">What We Offer</div>
     <h2 class="stitle">All Banking Services</h2>
     <div class="redbar c"></div>
-    <p class="ssub" style="margin:0 auto">Complete financial services at Canara Bank CSP, Dabhra Ararai — from cash withdrawal to government scheme enrollment.</p>
+    <p class="ssub" style="margin:0 auto">Complete financial services at Canara Bank CSP, Dabhra Araria — from cash withdrawal to government scheme enrollment.</p>
   </div>
   <div class="s-grid">
     <div class="s-card reveal">
@@ -393,7 +456,7 @@ footer span{color:var(--red)}
       <div class="stag">Authorized Partner</div>
       <h2 class="stitle">Canara Bank<br>Full Services</h2>
       <div class="redbar"></div>
-      <p class="ssub">We are a fully authorized Canara Bank Customer Service Point (CSP) at Dabhra Ararai. All official Canara Bank banking services available right here in your neighborhood.</p>
+      <p class="ssub">We are a fully authorized Canara Bank Customer Service Point (CSP) at Dabhra Araria. All official Canara Bank banking services available right here in your neighborhood.</p>
       <br/>
       <a class="btn-red" href="tel:8825307151" style="margin-top:8px;display:inline-flex">Open Canara Bank Account</a>
     </div>
@@ -600,7 +663,7 @@ footer span{color:var(--red)}
         <div class="step-num">1</div>
         <div class="step-body">
           <h4>Visit Our CSP</h4>
-          <p>Come to Canara Bank CSP, Dabhra Ararai. No appointment needed. Open Monday to Saturday, 9 AM – 6 PM.</p>
+          <p>Come to Canara Bank CSP, Dabhra Araria. No appointment needed. Open Monday to Saturday, 9 AM – 6 PM.</p>
         </div>
       </div>
       <div class="step">
@@ -634,10 +697,10 @@ footer span{color:var(--red)}
     <div class="stag" style="display:inline-block">Contact Us</div>
     <h2 class="stitle" style="margin-top:10px">Call Directly<br>Anytime</h2>
     <div class="redbar c"></div>
-    <p class="ssub" style="margin:0 auto 18px">Visit Canara Bank CSP at Dabhra Ararai or call BCA Rajiv Kumar directly for any banking service, scheme enrollment or assistance.</p>
+    <p class="ssub" style="margin:0 auto 18px">Visit Canara Bank CSP at Dabhra Araria or call BCA Rajiv Kumar directly for any banking service, scheme enrollment or assistance.</p>
     <div class="c-loc">
       <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-      Dabhra Ararai, Kursakatta – Sikti Road | Canara Bank CSP
+      Dabhra Araria, Kursakatta – Sikti Road | Canara Bank CSP
     </div>
     <div class="c-number"><span>8825</span>307151</div>
     <div class="c-meta">BCA: RAJIV KUMAR &nbsp;•&nbsp; CANARA BANK CSP &nbsp;•&nbsp; MON–SAT: 9 AM – 6 PM</div>
@@ -654,7 +717,7 @@ footer span{color:var(--red)}
 </section>
 
 <footer>
-  © 2026 <span>Canara Bank CSP</span> — BCA: <span>Rajiv Kumar</span> | Dabhra Ararai, Kursakatta – Sikti Road | <span>8825307151</span>
+  © 2026 <span>Canara Bank CSP</span> — BCA: <span>Rajiv Kumar</span> | Dabhra Araria, Kursakatta – Sikti Road | <span>8825307151</span>
 </footer>
 
 <script>
